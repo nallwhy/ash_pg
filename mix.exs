@@ -34,21 +34,21 @@ defmodule AshPg.MixProject do
   defp deps do
     [
       {:sourceror, "~> 1.7", only: [:dev, :test]},
-      {:igniter, "~> 0.5", only: [:dev, :test]},
-      {:ash, "~> 3.0"},
+      {:igniter, "~> 0.7", only: [:dev, :test]},
+      {:ash, "~> 3.7"},
       {:ash_postgres, "~> 2.0"},
-      {:ash_archival, "~> 1.0"},
+      {:ash_archival, "~> 2.0"},
       {:ash_paper_trail, "~> 0.5"},
-      {:ash_ai, github: "ash-project/ash_ai"},
-      {:ash_json_api, github: "ash-project/ash_json_api", override: true},
-      {:langchain, github: "brainlid/langchain", override: true},
-      {:phoenix, "~> 1.7.18"},
+      {:ash_ai, "~> 0.5.0"},
+      {:ash_json_api, "~> 1.5"},
+      {:langchain, "~> 0.5.0"},
+      {:phoenix, "~> 1.8.0"},
       {:phoenix_ecto, "~> 4.5"},
-      {:ecto_sql, "~> 3.10"},
+      {:ecto_sql, "~> 3.13"},
       {:postgrex, ">= 0.0.0"},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
-      {:phoenix_live_view, "~> 1.0.0"},
+      {:phoenix_live_view, "~> 1.1"},
       {:floki, ">= 0.30.0", only: :test},
       {:phoenix_live_dashboard, "~> 0.8.3"},
       {:esbuild, "~> 0.8", runtime: Mix.env() == :dev},
@@ -64,11 +64,11 @@ defmodule AshPg.MixProject do
       {:finch, "~> 0.13"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
-      {:gettext, "~> 0.26"},
+      {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
-      {:dns_cluster, "~> 0.1.1"},
+      {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:mdex, "~> 0.4.0"}
+      {:mdex, "~> 0.11.0"}
     ]
   end
 
