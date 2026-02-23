@@ -27,6 +27,29 @@ defmodule AshPg.Domain.Music.Artist do
       public?: true
 
     has_many :artist_albums, AshPg.Domain.Music.ArtistAlbum
+
+    has_many :artist_tags, AshPg.Domain.Music.ArtistTag
+
+    many_to_many :genre_tags, AshPg.Domain.Music.Tag,
+      through: AshPg.Domain.Music.ArtistTag,
+      filter: expr(type == "genre")
+
+    many_to_many :mood_tags, AshPg.Domain.Music.Tag,
+      through: AshPg.Domain.Music.ArtistTag,
+      filter: expr(type == "mood")
+
+    # 이슈 #2577 재현: no_attributes? + or + parent() 조합 시 카르테시안 곱 발생
+    # sort가 있어야 lateral subquery에 __order__ (row_number)가 생성되고,
+    # DISTINCT에 __order__가 포함되어 중복 제거가 실패한다.
+    has_many :all_tags, AshPg.Domain.Music.Tag do
+      no_attributes? true
+      sort :id
+
+      filter expr(
+               parent(genre_tags.id) == id or
+                 parent(mood_tags.id) == id
+             )
+    end
   end
 
   actions do

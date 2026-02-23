@@ -26,5 +26,7 @@ defmodule AshPg.Domain.Music do
 
     resource AshPg.Domain.Music.Album
     resource AshPg.Domain.Music.ArtistAlbum
+    resource AshPg.Domain.Music.Tag
+    resource AshPg.Domain.Music.ArtistTag
   end
 end
